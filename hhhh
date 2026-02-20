@@ -1,0 +1,30 @@
+import pandas as pd
+import numpy as np
+from sklearn.datasets import load_iris
+
+# Chargement du dataset Iris
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+print("Aperçu des données brutes :")
+print(df.head())
+
+# Simulation de valeurs manquantes
+df.iloc[0, 0] = np.nan
+df.iloc[10, 2] = np.nan
+
+# Remplacement par la moyenne de la colonne
+df.fillna(df.mean(), inplace=True)
+
+df = df.drop_duplicates()
+
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+df_scaled = pd.DataFrame(
+    scaler.fit_transform(df),
+    columns=df.columns
+)
+
+print("Aperçu des données après mise à l’échelle :")
+print(df_scaled.head())
